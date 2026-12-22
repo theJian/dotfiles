@@ -30,11 +30,12 @@
 - Prefer explicit behavior over implicit behavior or magic.
 - Avoid magic numbers in code.
 
-## Writing Guidelines
+## Communication and Writing
 
-- Write self-contained documents and comments.
-- Use plain language and consistent terminology; prefer short, direct sentences.
 - Lead with the main point and explain one topic at a time; preserve necessary context.
+- Use plain language and consistent terminology.
+- Prefer short, direct sentence that preserves clarity and accuracy.
+- Write self-contained documents and comments.
 
 ## Git and Commits
 
