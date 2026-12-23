@@ -18,4 +18,4 @@ Define what the work must achieve and how the user will judge it. Finish with a 
 
 ## Verify
 
-Confirm each acceptance criterion has a distinct ID and describes an outcome a reviewer can check. Distinguish facts from unresolved decisions. The next stage is an explicit invocation of the `workplan` skill with `<spec-path>` (matching the host's skill invocation syntax).
+Confirm each acceptance criterion has a distinct ID and describes an outcome a reviewer can check. Distinguish facts from unresolved decisions. The next stage is an explicit invocation of the `cook` skill with `<spec-path>` (matching the host's skill invocation syntax).

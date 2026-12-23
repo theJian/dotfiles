@@ -1,6 +1,6 @@
 ---
-name: workplan
-description: Turns a software specification into an ordered implementation plan and task checklist. Use when the user explicitly invokes the workplan skill to prepare work for the build skill.
+name: cook
+description: Turns a software specification into an ordered implementation plan and task checklist. Use when the user explicitly invokes the cook skill to prepare work for the build skill.
 ---
 
 # Prepare an implementation plan

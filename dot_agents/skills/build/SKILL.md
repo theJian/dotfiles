@@ -9,7 +9,7 @@ An explicit invocation authorizes execution of the selected plan and one local G
 
 ## Preflight
 
-1. Read the supplied plan path or default to `tasks/plan.md`. Read its sibling `todo.md` and the specification named by `Source spec:`, relative to the repository root. Confirm that the plan matches the requested change, that task IDs and order agree with the checklist, and that prerequisites are defined and ordered. Stop with the specific missing or mismatched input if these checks fail. Consult the `spec` or `workplan` skill for the respective missing artifact.
+1. Read the supplied plan path or default to `tasks/plan.md`. Read its sibling `todo.md` and the specification named by `Source spec:`, relative to the repository root. Confirm that the plan matches the requested change, that task IDs and order agree with the checklist, and that prerequisites are defined and ordered. Stop with the specific missing or mismatched input if these checks fail. Consult the `spec` or `cook` skill for the respective missing artifact.
 2. Check Git status and the staged diff. Proceed with an empty index and no pending changes beyond the selected spec, plan, or checklist, or their earlier versions explicitly referenced by the plan. If unrelated changes or edits from a failed task are present, report them and ask how to handle them before making commits. Preserve existing changes.
 3. If the session is read-only, report preflight results and remaining tasks. If all items are checked, report that outcome without creating a commit.
 
