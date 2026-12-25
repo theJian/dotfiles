@@ -1,6 +1,6 @@
 ---
 name: cook
-description: Turns a software specification into an ordered implementation plan and task checklist. Use when the user explicitly invokes the cook skill to prepare work for the build skill.
+description: Turns a software specification into an implementation plan with PR boundaries and a task checklist. Use when the user explicitly invokes the cook skill to prepare work for the build skill.
 ---
 
 # Prepare an implementation plan
@@ -16,11 +16,14 @@ Read the specification and the affected parts of the repository. Finish with a p
    - List the spec criterion IDs each task addresses on its `Covers:` line. Give the task its own acceptance criteria, verification commands or steps, and prerequisite task IDs.
    - Include a checkpoint where integration or risk warrants it. A checkpoint is a verification-only item with its own ID (such as `C1`), prerequisite task IDs, and verification steps. It changes no code.
    - End every plan with a final checkpoint that depends on all preceding work and verifies the integrated implementation against the full source spec and the `build` skill's Definition of Done.
-5. Write the companion `tasks/todo.md` as the ordered status checklist. Use one `- [ ] T1 …` item per task and one `- [ ] C1 …` item per checkpoint, with matching IDs. When using a different location, keep the checklist beside the plan with the filename `todo.md`.
-6. Share the two paths and the plan summary for review. Stop before implementation. When the session is read-only, return both drafts and their intended paths.
+5. Plan the PRs using the template and the `gh-stack` skill's `references/stack-design.md`. Record the intended base branch and group tasks by reviewable outcome. Inspect repository conventions and existing branches to choose names. Preserve completed layers when replanning. Leave Git unchanged.
+6. Write the companion `tasks/todo.md` as the ordered status checklist. Use one `- [ ] T1 …` item per task and one `- [ ] C1 …` item per checkpoint, with matching IDs. When using a different location, keep the checklist beside the plan with the filename `todo.md`.
+7. Share both paths and the proposed PRs in merge order. Explain what each adds and why it depends on its parent. Stop before implementation. When the session is read-only, return both drafts and their intended paths.
 
 ## Verify
 
 Check that every acceptance criterion in the selected spec appears in at least one implementation task's `Covers:` line and that each ID refers to exactly one criterion. Check that the linked tasks and verification steps address the outcome. Fix missing or incorrect mappings before handoff. If a mapping remains ambiguous, flag the affected criteria for clarification.
 
-Confirm every checklist item maps to one plan task, each prerequisite precedes its dependents, and every task has concrete acceptance criteria and verification steps. The next stage is an explicit invocation of the `build` skill (matching the host's skill invocation syntax), with the plan path if it differs from `tasks/plan.md`.
+Confirm every checklist item maps to one plan task, each prerequisite precedes its dependents, and every task has concrete acceptance criteria and verification steps. Validate the PR mapping against the template before handoff.
+
+The next stage is an explicit invocation of the `build` skill (matching the host's skill invocation syntax), with the plan path if it differs from `tasks/plan.md`. Mention that `/build pr` (or `/build <plan-path> pr`) opts into publishing draft PRs after verification.
